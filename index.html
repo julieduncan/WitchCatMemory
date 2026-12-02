@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2d1d36">
+  <title>Witch Cat Memory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>THE COZY CAT ARCADE</span></div>
+      <div class="header-note"><span aria-hidden="true">☾</span> A little game for curious cats</div>
+    </header>
+
+    <section id="setupScreen" class="screen setup-screen" aria-label="Set up your game">
+      <div class="setup-grid">
+        <div class="intro-panel">
+          <div class="intro-top"><span>THE COZY CAT ARCADE</span><span aria-hidden="true">✧ &nbsp; ☾</span></div>
+          <div class="intro-copy">
+            <p class="kicker light">A LITTLE HALLOWEEN MAGIC</p>
+            <h1>Witch Cat<br><em>Memory</em></h1>
+            <p class="intro-description">A cozy little game of cats, costumes, and finding the perfect pair.</p>
+          </div>
+          <div class="intro-art" aria-hidden="true">
+            <div class="art-orbit orbit-one">✦</div><div class="art-orbit orbit-two">✧</div>
+            <div class="image-card image-card-back"><img src="images/vampire.png" alt=""></div>
+            <div class="image-card image-card-front"><img src="images/witch.png" alt=""></div>
+            <span class="art-label">FIND YOUR PURR-FECT MATCH <span>✦</span></span>
+          </div>
+          <div class="intro-bottom"><span>MADE FOR A LITTLE MOMENT OF JOY</span><span>✶</span></div>
+        </div>
+
+        <div class="setup-panel">
+          <div class="setup-heading"><div><p class="kicker">LET’S GET STARTED</p><h2>Set the scene<span class="accent-dot">.</span></h2><p>Make yourself comfortable and choose how to play.</p></div><span class="heading-sparkle" aria-hidden="true">✳</span></div>
+          <div class="setup-option">
+            <div class="option-heading"><div><span class="option-number">01</span><h3>Pick your board</h3></div><span class="option-hint">How many cards?</span></div>
+            <div class="button-group board-options" role="group" aria-label="Board size">
+              <button class="mode-btn selected" data-cards="10" aria-pressed="true"><strong>Easy</strong><span>10 cards</span></button>
+              <button class="mode-btn" data-cards="14" aria-pressed="false"><strong>Medium</strong><span>14 cards</span></button>
+              <button class="mode-btn" data-cards="18" aria-pressed="false"><strong>Hard</strong><span>18 cards</span></button>
+            </div>
+          </div>
+          <div class="setup-option">
+            <div class="option-heading"><div><span class="option-number">02</span><h3>Choose your companion</h3></div></div>
+            <div class="button-group opponent-options" role="group" aria-label="Opponent">
+              <button class="opponent-btn selected" data-type="computer" aria-pressed="true"><span class="choice-icon" aria-hidden="true">✦</span><span><strong>Computer</strong><small>Play on your own</small></span></button>
+              <button class="opponent-btn" data-type="friend" aria-pressed="false"><span class="choice-icon" aria-hidden="true">♡</span><span><strong>A friend</strong><small>Share this screen</small></span></button>
+            </div>
+          </div>
+          <div id="computerDifficulty" class="setup-option difficulty-option">
+            <div class="option-heading"><div><span class="option-number">03</span><h3>Computer’s memory</h3></div></div>
+            <div class="button-group difficulty-options" role="group" aria-label="Computer difficulty">
+              <button class="difficulty-btn selected" data-level="easy" aria-pressed="true">Easy</button>
+              <button class="difficulty-btn" data-level="medium" aria-pressed="false">Medium</button>
+              <button class="difficulty-btn" data-level="hard" aria-pressed="false">Hard</button>
+            </div>
+          </div>
+          <div class="setup-footer"><button id="startGame" class="primary-btn">Let’s play <span aria-hidden="true">→</span></button><p><span aria-hidden="true">✦</span> Match a pair and take another turn.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen" style="display:none" aria-label="Memory game">
+      <div class="game-layout">
+        <div class="play-area">
+          <div class="board-heading"><div><p class="kicker light">A LITTLE GAME OF MEMORY</p><h1>Find the pairs<span>.</span></h1></div><div class="board-progress"><span>THE COLLECTION</span><strong id="pairsFound">0/0 pairs found</strong></div></div>
+          <div id="gameBoard" class="game-board"></div>
+          <div class="board-footer"><span>✦ &nbsp; A little luck, a little memory.</span><span>TAKE YOUR TIME &nbsp; ☾</span></div>
+        </div>
+        <aside class="game-sidebar">
+          <div class="side-top"><p class="kicker">THE SCOREBOARD</p><h2>Who’s leading<span class="accent-dot">?</span></h2><p>One point for every matching pair.</p></div>
+          <div class="score-list">
+            <div class="player"><span class="player-dot" aria-hidden="true">✦</span><span class="player-name" id="player1Name">You</span><strong class="score" id="player1Score">0</strong></div>
+            <div class="player"><span class="player-dot other" aria-hidden="true">☾</span><span class="player-name" id="player2Name">Opponent</span><strong class="score" id="player2Score">0</strong></div>
+          </div>
+          <div class="turn-box"><span class="turn-label">UP NEXT</span><strong class="current-turn" id="currentTurn" aria-live="polite">Your turn</strong></div>
+          <div class="host-note"><img src="images/witch.png" alt=""><div><span>YOUR HOST</span><p id="hostMessage" aria-live="polite">Find matching pairs!</p></div></div>
+          <div class="game-actions"><button id="restartGame" class="secondary-btn">Restart round</button><button id="newGame" class="text-btn">Change settings</button><button id="muteToggle" class="text-btn sound-btn">🔊 Sound On</button></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="waitingScreen" class="screen waiting-screen" style="display:none" aria-label="Waiting for opponent">
+      <div class="waiting-card"><p class="kicker">JUST A MOMENT</p><h2>Finding an opponent<span class="accent-dot">.</span></h2><div class="spinner"></div><p>Your game code: <strong id="gameCode"></strong></p><button id="cancelWait" class="secondary-btn">Cancel</button></div>
+    </section>
+
+    <section id="gameOverScreen" class="screen results-screen" style="display:none" aria-label="Game results">
+      <div class="results-grid">
+        <div class="results-art"><p class="kicker light">A LITTLE MAGIC, WELL PLAYED</p><div class="results-sparkle" aria-hidden="true">✦</div><img src="images/witch.png" alt=""><div class="results-art-caption">A ROUND OF APPLAUSE <span>✧</span></div></div>
+        <div class="results-copy"><p class="kicker">THAT’S A WRAP</p><h1 id="winnerText">You win!</h1><p class="results-description">The cats have all found their match. Ready for another round?</p><div class="final-scores"><div><span id="finalPlayer1Name">You</span><strong id="finalPlayer1Score">0</strong></div><span class="score-divider">✦</span><div><span id="finalPlayer2Name">Opponent</span><strong id="finalPlayer2Score">0</strong></div></div><div class="results-actions"><button id="playAgainSame" class="primary-btn">Play again <span aria-hidden="true">→</span></button><button id="playAgain" class="secondary-btn">Change settings</button></div></div>
+      </div>
+    </section>
+  </main>
+  <script src="cats.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
